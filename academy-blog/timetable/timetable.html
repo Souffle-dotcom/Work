@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>베이직클래스 중등부 기말 시간표</title>
+<!--
+  2026학년도 2학기 중등부 기말고사 대비 시간표 (1080×1350, 휴대폰·인쇄 겸용)
+  수업은 아래 CLASSES 만 고치면 반영된다. 시간은 16~22시 기준.
+-->
+<style>
+  :root{
+    --navy:#082970; --ink:#16203f; --muted:#5b6380;
+    --ivory:#f7f4ec; --gold:#a88a52; --line:#d9d3c3;
+    --math:#082970; --eng:#2f6f8f; --kor:#9a7a42; --sci:#4f7a5a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff;font-family:'Noto Sans KR',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .serif{font-family:'Noto Serif KR',serif}
+  .latin{font-family:'Cormorant Garamond',serif}
+  .crest{--h:60px;width:calc(var(--h)*770/720);height:var(--h);flex:none;
+    background:url(../src/logo.jpg) no-repeat;
+    background-size:calc(var(--h)*1284/720) auto;
+    background-position:calc(var(--h)*-245/720) calc(var(--h)*-85/720);
+    mix-blend-mode:multiply}
+
+  .page{position:relative;width:1080px;height:1350px;background:var(--ivory);padding:64px 64px 56px;isolation:isolate}
+  .page::after{content:"";position:absolute;inset:26px;border:2px solid var(--line);pointer-events:none}
+  .head{display:flex;justify-content:space-between;align-items:center}
+  .brand{display:flex;align-items:center;gap:16px}
+  .brand .crest{--h:72px}
+  .brand b{display:block;font-size:34px;font-weight:900;letter-spacing:-.5px}
+  .brand small{display:block;font-size:16px;letter-spacing:5px;color:var(--navy)}
+  .chip{font-size:24px;font-weight:700;color:var(--gold);border:2px solid var(--gold);padding:8px 22px;border-radius:999px}
+  .title{margin-top:40px}
+  .title .k{font-size:28px;font-weight:700;color:var(--navy)}
+  .title h1{margin-top:6px;font-size:62px;font-weight:700;letter-spacing:-1.5px;line-height:1.2}
+
+  /* 시간표 그리드 */
+  .tt{margin-top:36px;display:grid;grid-template-columns:84px repeat(6,1fr);column-gap:10px}
+  .tt .day{height:56px;display:grid;place-items:center;font-size:28px;font-weight:900;color:var(--navy);
+           border-bottom:3px solid var(--navy)}
+  .tt .day.sat{color:var(--muted)}
+  .tt .times,.tt .col{position:relative;height:600px;margin-top:14px}
+  .tt .times div{position:absolute;right:12px;transform:translateY(-50%);font-size:24px;font-weight:700;color:var(--muted)}
+  .tt .col{background:repeating-linear-gradient(to bottom,transparent 0,transparent 99px,var(--line) 99px,var(--line) 100px)}
+  .blk{position:absolute;left:0;right:0;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+       text-align:center;border-radius:4px}
+  .blk b{font-size:34px;font-weight:900;letter-spacing:-.5px}
+  .blk span{font-size:21px;opacity:.9;margin-top:4px}
+  .blk.math{background:var(--math)} .blk.eng{background:var(--eng)}
+  .blk.kor{background:var(--kor)}   .blk.sci{background:var(--sci)}
+  .blk.extra{background:#fff;color:var(--ink);border:2px dashed var(--gold)}
+  .blk.extra b{font-size:28px;color:var(--gold)}
+  .blk.extra span{font-size:22px;color:var(--muted);opacity:1;line-height:1.45}
+
+  .notes{margin-top:30px;font-size:25px;line-height:1.7;color:var(--muted)}
+  .notes b{color:var(--ink)}
+  .foot{position:absolute;left:64px;right:64px;bottom:58px;display:flex;justify-content:space-between;align-items:flex-end;
+        border-top:2px solid var(--line);padding-top:22px}
+  .foot .tel{font-size:42px;font-weight:900;color:var(--navy)}
+  .foot .tel span{display:block;font-size:20px;font-weight:500;color:var(--muted)}
+  .foot .addr{font-size:22px;color:var(--muted);text-align:right}
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+  const START = 16, END = 22, PX = 100;              // 1시간 = 100px
+  const SUBJ = { math:'수학', eng:'영어', kor:'국어', sci:'과학' };
+  // [요일, 과목, 시작, 끝]
+  const CLASSES = [
+    ['월','math',16,20], ['월','sci',20,22],
+    ['화','eng', 16,20], ['화','kor',20,22],
+    ['수','math',16,20], ['수','sci',20,22],
+    ['목','eng', 16,20], ['목','kor',20,22],
+    ['금','math',16,22],
+  ];
+  const DAYS = ['월','화','수','목','금','토'];
+  const hh = h => `${h}:00`;
+
+  const times = Array.from({length: END-START+1}, (_, i) =>
+    `<div style="top:${i*PX}px">${START+i}시</div>`).join('');
+  const cols = DAYS.map(d => {
+    if (d === '토') return `<div class="col"><div class="blk extra" style="top:0;height:${(END-START)*PX}px">
+        <b>보충 수업</b><span>필요 시<br>각 과목별<br>개별 운영</span></div></div>`;
+    return `<div class="col">${CLASSES.filter(c => c[0] === d).map(([, s, a, z]) =>
+      `<div class="blk ${s}" style="top:${(a-START)*PX+3}px;height:${(z-a)*PX-6}px">
+         <b>${SUBJ[s]}</b><span>${hh(a)}~${hh(z)}</span></div>`).join('')}</div>`;
+  }).join('');
+
+  document.getElementById('out').innerHTML = `
+  <div class="page">
+    <div class="head">
+      <div class="brand"><div class="crest"></div>
+        <div><b>베이직클래스</b><small class="latin">FROM THE BASICS</small></div></div>
+      <div class="chip">중등부</div>
+    </div>
+    <div class="title">
+      <div class="k">2026학년도 2학기</div>
+      <h1 class="serif">기말고사 대비 시간표</h1>
+    </div>
+    <div class="tt">
+      <div></div>${DAYS.map(d => `<div class="day ${d==='토'?'sat':''}">${d}</div>`).join('')}
+      <div class="times">${times}</div>${cols}
+    </div>
+    <div class="notes">
+      · 학교별 시험 일정에 맞춰 운영하며, 변동 시 따로 안내드립니다.<br>
+      · <b>고등부는 학생별 개별 시간표</b>로 안내드립니다.
+    </div>
+    <div class="foot">
+      <div class="tel"><span>문의</span>0507-1480-3536</div>
+      <div class="addr">송파구 올림픽로12길 48, 301호<br>한 반 최대 4명 소수정예</div>
+    </div>
+  </div>`;
+</script>
+</body>
+</html>
