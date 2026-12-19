@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>베이직클래스 첫 등록 쿠폰</title>
+<!--
+  전학년 첫 등록 10% 쿠폰 (1080×1080, 휴대폰 전송·인쇄 겸용). 사용 기한 없음.
+  할인율·문구는 아래 COUPON 만 고치면 반영된다.
+-->
+<style>
+  :root{
+    --navy:#082970; --navy-deep:#061d52; --ink:#16203f; --muted:#5b6380;
+    --ivory:#f7f4ec; --gold:#a88a52; --gold-soft:#e9d8b4; --line:#d9d3c3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff;font-family:'Noto Sans KR',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .latin{font-family:'Cormorant Garamond',serif}
+  .crest{--h:74px;width:calc(var(--h)*770/720);height:var(--h);flex:none;
+    background:url(../src/logo.jpg) no-repeat;
+    background-size:calc(var(--h)*1284/720) auto;
+    background-position:calc(var(--h)*-245/720) calc(var(--h)*-85/720);
+    mix-blend-mode:multiply}
+  .brand{display:flex;align-items:center;gap:18px}
+  .brand b{display:block;font-size:34px;font-weight:900;letter-spacing:-.5px}
+  .brand small{display:block;font-size:16px;letter-spacing:5px;color:var(--navy)}
+
+  .coupon{position:relative;width:1080px;height:1080px;background:#fff;padding:60px;isolation:isolate}
+  .ticket{position:relative;width:960px;height:960px;display:flex;flex-direction:column;overflow:hidden}
+  .top{position:relative;height:560px;background:var(--navy);color:#fff;padding:56px 64px;display:flex;flex-direction:column}
+  .top .row{display:flex;justify-content:space-between;align-items:center}
+  .top .k{font-size:24px;letter-spacing:8px;opacity:.75}
+  .top .tag{font-size:24px;font-weight:700;color:var(--navy);background:var(--gold-soft);padding:8px 18px}
+  .top .who{margin-top:40px;font-size:40px;font-weight:700}
+  .top .big{display:flex;align-items:flex-end;gap:26px;margin-top:6px}
+  .top .pct{font-family:'Noto Serif KR',serif;font-weight:900;font-size:220px;line-height:.95;letter-spacing:-6px}
+  .top .pct sup{font-size:90px;vertical-align:top;position:relative;top:30px;margin-left:6px}
+  .top .side{padding-bottom:22px}
+  .top .side .per{display:inline-block;font-size:40px;font-weight:900;color:var(--navy);background:var(--gold-soft);padding:6px 18px}
+  .top .side .dur{margin-top:12px;font-size:34px;font-weight:700}
+  .top .sub{margin-top:auto;font-size:32px;opacity:.9}
+  .divider{border-top:4px dashed var(--line);margin:0 34px}
+  .notch{position:absolute;top:560px;width:68px;height:68px;border-radius:50%;background:#fff;transform:translateY(-50%);z-index:3}
+  .notch.l{left:-34px}.notch.r{right:-34px}
+  .bot{flex:1;background:var(--ivory);padding:40px 64px;display:flex;flex-direction:column}
+  .bot .terms{margin-top:22px;font-size:28px;line-height:1.6;color:var(--muted)}
+  .bot .terms b{color:var(--ink)}
+  .bot .tel{margin-top:auto;font-size:38px;font-weight:900;color:var(--navy)}
+  .bot .tel span{display:block;font-size:20px;font-weight:500;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+  const COUPON = { pct: 10, tel: '0507-1480-3536' };
+  document.getElementById('out').innerHTML = `
+  <div class="coupon">
+    <div class="ticket">
+      <div class="top">
+        <div class="row"><div class="k">COUPON</div><div class="tag">신규 등록 혜택</div></div>
+        <div class="who">초 · 중 · 고 전학년</div>
+        <div class="big">
+          <div class="pct">${COUPON.pct}<sup>%</sup></div>
+          <div class="side"><div class="per">첫 등록</div><div class="dur">할인</div></div>
+        </div>
+        <div class="sub">베이직클래스에 처음 등록할 때 1회 적용</div>
+      </div>
+      <div class="divider"></div>
+      <div class="bot">
+        <div class="brand"><div class="crest"></div>
+          <div><b>베이직클래스</b><small class="latin">FROM THE BASICS</small></div></div>
+        <div class="terms">
+          <b>처음 등록하는 학생만 사용할 수 있습니다</b><br>
+          상담 때 이 화면을 보여주세요 · 중복 할인 불가
+        </div>
+        <div class="tel"><span>전화 상담</span>${COUPON.tel}</div>
+      </div>
+      <div class="notch l"></div><div class="notch r"></div>
+    </div>
+  </div>`;
+</script>
+</body>
+</html>
